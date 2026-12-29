@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vivian Azarine Widyatna</title>
+<meta name="description" content="Portfolio of Vivian Azarine Widyatna, an Informatics student at Universitas Padjadjaran working in data analytics and machine learning.">
+<meta property="og:title" content="Vivian Azarine Widyatna">
+<meta property="og:description" content="Data analytics and machine learning projects: Karhutla, RDF Screening and EcoWatt AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vivianazarine.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2312343b'/%3E%3Cpath d='M8 9l8 15 8-15' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#e6e8e3;--ink:#172124;--acc:#12343b;--on:#fff;--pap:#e6e8e3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.025em;font-family:"Instrument Sans",sans-serif;font-weight:600;line-height:1;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:4px;border-radius:6px}
+#giant,#scene{position:fixed;inset:0;width:100%;height:100%}
+#giant{z-index:0;overflow:hidden;pointer-events:none}
+#scene{z-index:1;touch-action:pan-y;cursor:grab;display:block}
+#scene.hold{cursor:grabbing}#scene.hit{cursor:pointer}
+main,header{position:relative;z-index:2;pointer-events:none}
+main a,main button,main input,main label,header a,.solid{pointer-events:auto}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;transition:background .25s,color .25s,scale .25s cubic-bezier(.2,.8,.2,1)}
+.pill:hover{background:var(--acc);color:var(--on)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.word{position:absolute;left:max(36%,540px);right:6%;top:0;height:56%;display:flex;align-items:center;justify-content:center;color:var(--acc);font:600 21vw/.8 "Instrument Sans",sans-serif;white-space:nowrap;letter-spacing:-.05em;font-variant-numeric:tabular-nums;will-change:transform,opacity}
+header{position:fixed;z-index:4;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px clamp(20px,5vw,72px)}
+header a{font-weight:600;text-decoration:none;padding:12px 0;transition:opacity .25s}
+header.quiet>a{opacity:0;pointer-events:none}
+#menu{pointer-events:auto;background:var(--ink);color:var(--pap);border-radius:8px}
+#links{display:flex;padding:4px}
+#links a{padding:0 14px;min-height:44px;display:flex;align-items:center;border-radius:6px;transition:background .2s,color .2s}
+#links a:hover,#links [aria-current]{background:var(--acc);color:var(--on)}
+#more-links{display:none;min-height:48px;padding:0 22px;border:0;background:none;color:inherit;font-weight:600}
+@media (max-width:760px){#more-links{display:block}#links{display:none;position:absolute;right:16px;top:76px;flex-direction:column;padding:8px;border-radius:8px;background:var(--ink)}#menu.open #links{display:flex}}
+#rail{position:fixed;z-index:4;right:clamp(6px,1.4vw,22px);top:50%;translate:0 -50%;display:grid;gap:2px}
+#rail button{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;height:44px;min-width:32px;padding:0 4px;border:0;background:none;font-size:15px;font-weight:600}
+#rail i{display:block;width:10px;height:10px;border-radius:5px;background:var(--ink);box-shadow:0 0 0 2px var(--pap);transition:height .35s cubic-bezier(.2,.8,.2,1),background .3s}
+#rail b{position:absolute;right:34px;font-weight:600;opacity:0;translate:8px 0;transition:opacity .2s,translate .2s;pointer-events:none;background:var(--ink);color:var(--pap);padding:3px 10px;border-radius:12px}
+#rail button:hover b,#rail button:focus-visible b{opacity:1;translate:0 0}
+#rail [aria-current] i{height:32px;background:var(--acc)}
+#rail .minor{height:30px}#rail .minor i{width:6px;height:6px;margin-right:2px}#rail .minor[aria-current] i{height:20px}
+#tip{position:fixed;z-index:5;left:0;top:0;padding:6px 12px;border-radius:14px;background:var(--ink);color:var(--pap);font-size:15px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}
+#lines{position:fixed;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
+#lines path{fill:none;stroke:var(--ink);stroke-width:2}
+.hold{height:240vh;height:240lvh}
+.fly{height:100vh;height:100lvh}
+#rdf .hold{height:380vh;height:380lvh}
+.view{position:sticky;top:0;height:100vh;height:100svh;padding:96px clamp(20px,5vw,72px) clamp(28px,6vh,64px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.say{width:min(470px,100%);display:grid;gap:16px}
+#karhutla .panel,#rdf .panel,#datascape .panel{background:var(--bg);border-radius:8px;padding:22px 26px 24px;margin:0 0 -8px -26px}
+.say h1{font-size:clamp(34px,3.4vw,50px)}
+.say h2{font-size:clamp(34px,3.6vw,54px);font-stretch:90%}
+.say .small{font-size:15px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hint{position:absolute;right:clamp(56px,7vw,110px);bottom:clamp(28px,6vh,64px);font-weight:600;display:flex;gap:12px;align-items:center}
+@media (max-width:900px){
+.word{left:0;right:0;height:38%;padding-top:68px;font-size:32vw}
+.view{padding:88px 28px 16px 14px}
+.say{width:100%;max-width:560px;gap:12px}
+.panel,#karhutla .panel,#rdf .panel,#datascape .panel{background:var(--bg);border-radius:8px;padding:18px 18px 20px;margin:0}
+.hint{display:none}
+#rail{right:2px}
+}
+@media (max-width:560px){.say{gap:10px;font-size:15.5px;line-height:1.45}.say h1,.say h2{font-size:30px}.say .small{font-size:13.5px;line-height:1.42}}
+</style>
+
+<div id="giant" aria-hidden="true">
+<div class="word" id="w1">72%</div>
+<div class="word" id="w2">232</div>
+</div>
+<canvas id="scene" role="img" aria-label="A 3D miniature that changes as you scroll: a map of Riau, then a sieve of cubes"></canvas>
+<svg id="lines" aria-hidden="true"><path id="l0"></path></svg>
+
+<header><a href="#top">Vivian Azarine Widyatna</a><nav id="menu" aria-label="Sections"><button type="button" id="more-links" aria-expanded="false" aria-controls="links">Menu</button><div id="links"><a href="#karhutla">Projects</a><a href="#teams">Teams</a><a href="#certs">Certificates</a><a href="#skills">Skills</a><a href="#contact">Get in touch</a></div></nav></header>
+<nav id="rail" aria-label="Scenes"></nav>
+<div id="tip" aria-hidden="true"></div>
+
+<main>
+<style>
+#me{position:relative;z-index:1;pointer-events:auto;background:#12343b;color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px clamp(20px,5vw,72px) clamp(32px,7vh,72px)}
+#me h1{font-size:clamp(54px,13.4vw,214px);font-weight:500;line-height:.92;letter-spacing:-.055em;margin-left:-.05em;white-space:nowrap}
+#me .who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px clamp(24px,4vw,56px);align-items:end;margin-top:clamp(28px,6vh,64px);padding-top:clamp(24px,4vh,40px);border-top:1px solid #ffffff4d}
+#me img{width:clamp(120px,14vw,200px);height:auto;aspect-ratio:1;border-radius:4px;display:block}
+#me p{font-size:clamp(19px,1.75vw,25px);line-height:1.45;max-width:36em}
+#me p+p{margin-top:.7em;color:#cfdad6}
+#over{height:190vh;height:190lvh}
+#over .say{width:min(400px,100%)}#over h2{font-size:clamp(28px,2.8vw,42px)}
+@media (max-width:560px){#me .who{grid-template-columns:minmax(0,1fr)}#me p{font-size:18px}}
+</style>
+<section class="stop" id="top">
+<div id="me">
+<h1 id="hello" aria-label="Hi, I’m Vivian">Hi, I’m Vivian</h1>
+<div class="who"><img src="vivian.jpg" alt="Portrait of Vivian Azarine Widyatna in a black hijab and a patterned shirt" width="232" height="232">
+<div><p>I study Informatics at Universitas Padjadjaran and work with data: cleaning it, modeling it, and checking whether it can be trusted.</p>
+<p>I also lead the entrepreneurship department at HIMATIF, my student association.</p></div></div>
+</div>
+<div id="over"><div class="view"><div class="say panel">
+<h2>Selected projects</h2>
+<p>Three pieces of work, starting with a map of fire hotspots in Riau.</p>
+</div>
+<p class="hint">Drag to turn the map</p>
+</div></div></section>
+
+<style>
+.out{position:relative;z-index:1;pointer-events:auto;padding:clamp(56px,8vw,116px) clamp(16px,5vw,72px)}
+.out .wide{display:grid;gap:clamp(28px,4vw,56px)}
+.out h3{font-size:clamp(29px,3.5vw,52px);font-weight:500;letter-spacing:-.035em;line-height:1.08;max-width:24ch}
+.out p{max-width:60ch}
+#o1,#o2{background:#fff;color:#172124}#ecowatt{background:#e6e8e3;color:#172124}
+.out{--n:#12343b}
+.n{display:grid;gap:4px;align-content:start}
+.n b,.drop b,.climb b{letter-spacing:-.04em;font:600 clamp(34px,3.7vw,56px)/.95 "Instrument Sans",sans-serif;font-stretch:88%;color:var(--n);font-variant-numeric:tabular-nums;white-space:nowrap}
+.n.xl b{font-size:clamp(88px,12.5vw,184px);letter-spacing:-.055em}
+.n span{font-size:18px;line-height:1.35;font-weight:500}
+figure{margin:0}
+figcaption{margin-top:10px;font-size:16px;line-height:1.45;max-width:58ch}
+.shot{position:relative;display:block;width:100%;padding:0;border:1px solid #17212433;border-radius:6px;overflow:hidden;background:#fff;cursor:zoom-in;transition:border-color .25s}
+.shot img{display:block;width:100%;height:auto}
+.shot .z{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:20px;background:#172124;color:#fff;display:grid;place-items:center;transition:scale .25s cubic-bezier(.2,.8,.2,1),opacity .2s}
+@media (hover:hover){.shot .z{opacity:0}.shot:hover .z,.shot:focus-visible .z{opacity:1}.shot:hover{border-color:#172124}}
+.bar{display:block;padding:9px 16px;background:#172124;color:#fff;font-size:14px;font-weight:600;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o1a{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.stack{display:grid;gap:26px}
+.o1b{display:grid;grid-template-columns:minmax(0,.98fr) minmax(0,1fr) minmax(0,1fr);gap:24px clamp(20px,3vw,44px);align-items:end}
+.drop{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:22px clamp(18px,3vw,48px);align-items:flex-end}
+.drop li{display:grid;gap:6px;flex:0 1 auto}
+.drop b{font-size:calc(var(--s)*clamp(48px,6.6vw,98px))}
+.drop span{font-weight:500;line-height:1.3;max-width:17ch;min-height:2.6em}
+.drop .end b{color:#a8442a}
+.o2a{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:24px clamp(20px,3vw,44px)}
+.note{font-size:20px;line-height:1.45}
+.o4a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end}
+.o4a .main{grid-column:1/9;grid-row:1}.o4a .side2{grid-column:8/13;grid-row:1;margin-bottom:-28px;z-index:1}
+.four{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;gap:24px clamp(18px,3vw,44px);padding-top:16px}
+#zoom{width:min(1300px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);padding:0;border:0;border-radius:12px;background:#fff;overflow:auto}
+#zoom::backdrop{background:#172124e0}
+#zoom[open]{animation:pop .4s cubic-bezier(.2,.8,.2,1)}
+#zoom img{display:block;width:100%;height:auto}
+#zoom .x{position:fixed;top:14px;right:14px;z-index:1;background:#fff;color:#172124;box-shadow:0 0 0 2px #172124}#zoom .x:hover{background:#cfdad6}
+@media (max-width:900px){.o1a,.o1b,.o2a{grid-template-columns:minmax(0,1fr)}.n.xl b{font-size:34vw}.o4a .main{grid-column:1/-1}.o4a .side2{grid-column:3/-1;grid-row:2;margin:-24px 0 0}.four{grid-template-columns:repeat(2,minmax(0,1fr))}#zoom img{width:max(100%,820px);max-width:none}}
+@media (max-width:480px){.four{grid-template-columns:minmax(0,1fr)}.drop{display:grid;gap:18px}.drop li{grid-template-columns:auto minmax(0,1fr);align-items:end;gap:14px}.drop b{font-size:calc(var(--s)*68px)}}
+</style>
+<style>
+#card{position:absolute;left:0;top:0;width:300px;padding:18px 20px;border-radius:6px;background:#fff;color:#172124;display:grid;gap:8px;will-change:transform}
+#card strong{font:600 25px/1.05 "Instrument Sans",sans-serif;font-stretch:90%}
+#card .row{justify-content:space-between;flex-wrap:nowrap}
+#card button{width:44px;height:44px;border:0;border-radius:22px;background:#172124;color:#fff;display:grid;place-items:center;transition:background .2s,scale .2s cubic-bezier(.2,.8,.2,1)}
+#card button:hover{background:#12343b}
+.tag{position:fixed;z-index:3;left:0;top:0;padding:6px 12px;border-radius:5px;background:#fff;color:#172124;font-weight:600;font-size:16px;white-space:nowrap;pointer-events:none;opacity:0}
+@media (max-width:900px){#card{position:static;width:100%;padding:12px 16px;transform:none!important}#card strong{font-size:21px}}
+</style>
+<section class="stop" id="karhutla"><div class="hold"><div class="view">
+<div class="say panel">
+<h2>Which fire should crews check first?</h2>
+<p>Satellites logged 19,121 hotspots in Riau. My Karhutla model ranks them, and in the 2025 test it caught 72% of the ones that went on to grow.</p>
+<div id="card" class="solid" aria-live="polite">
+<div class="row"><span id="cn">Priority 1 of 20</span><span class="row"><button type="button" id="prev" aria-label="Previous hotspot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" id="next" aria-label="Next hotspot"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></span></div>
+<strong id="cp">Near Tasik Serai</strong><span id="ct">87% chance of growing.</span>
+</div>
+<p class="small">Taller columns hold more hotspots, and darker red ones hold more high-priority hotspots. The map shows a sample of 3,000. Built with LightGBM and SHAP in a team of three.</p>
+</div>
+</div></div>
+<div class="out" id="o1"><div class="wide">
+<h3>In 2025 it caught 2,136 of the 2,986 hotspots that grew.</h3>
+<div class="o1a"><figure class=""><button type="button" class="shot" aria-label="Enlarge: Map of Riau with colored hotspot dots and red pins on the ones to check first"><img src="shot-karhutla.webp" width="1073" height="925" loading="lazy" alt="Map of Riau with colored hotspot dots and red pins on the ones to check first"><span class="z" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 2H2v5M11 16h5v-5M2 2l5.5 5.5M16 16l-5.5-5.5"/></svg></span></button><figcaption>The map it produces. Red pins mark top-priority hotspots, and every one of the top 20 comes with a written reason.</figcaption></figure>
+<div class="stack"><p class="n xl"><b>72%</b><span>of the hotspots that grew were caught</span></p><p class="n "><b>72%</b><span>of its warnings turned out right</span></p><p class="n "><b>19,121</b><span>satellite hotspots studied, 2021 to 2025</span></p></div></div>
+<div class="o1b"><figure class=""><button type="button" class="shot" aria-label="Enlarge: Confusion matrix from the 2025 test: 1567, 815, 850 and 2136"><img src="shot-karhutla2.webp" width="499" height="410" loading="lazy" alt="Confusion matrix from the 2025 test: 1567, 815, 850 and 2136"><span class="z" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 2H2v5M11 16h5v-5M2 2l5.5 5.5M16 16l-5.5-5.5"/></svg></span></button></figure><figure class=""><button type="button" class="shot" aria-label="Enlarge: SHAP chart of the twelve features that moved the predictions most"><img src="shot-shap.webp" width="771" height="619" loading="lazy" alt="SHAP chart of the twelve features that moved the predictions most"><span class="z" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 2H2v5M11 16h5v-5M2 2l5.5 5.5M16 16l-5.5-5.5"/></svg></span></button></figure><p>Both charts are straight from the notebook. On the left, rows are what happened and columns are what the model said, where “eskalasi” means the fire grew. On the right, SHAP shows what swayed it most: day or night, fire intensity and how wet the soil was.</p></div>
+</div></div>
+<div class="fly"></div></section>
+
+<section class="stop" id="rdf"><div class="hold"><div class="view">
+<div class="say panel">
+<h2>232 regions went in. Three stayed.</h2>
+<p>Could a region’s waste become fuel, and can its data be trusted? RDF Screening asks both. Only Belitung, Simeulue and Kota Pasuruan passed.</p>
+<div class="row"><button type="button" class="pill" id="shake" data-pull>Shake the sieve</button></div>
+<p class="small">These are screening results from published formulas, so the three still need lab tests. I built the model. Passed university selection, Gemastik XIX 2026.</p>
+</div>
+</div></div>
+<div class="out" id="o2"><div class="wide">
+<h3>More than half of the rows failed the data check.</h3>
+<ol class="drop"><li style="--s:1"><b>1,847</b><span>rows reported by regions, 2020 to 2025</span></li><li style="--s:.86"><b>851</b><span>rows left after cleaning</span></li><li style="--s:.74"><b>232</b><span>regions those rows cover</span></li><li style="--s:.64"><b>33</b><span>meet the Finnish fuel standard</span></li><li class="end" style="--s:1.3"><b>3</b><span>also have data you can trust</span></li></ol>
+<div class="o2a"><figure class=""><button type="button" class="shot" aria-label="Enlarge: Funnel chart of nine cleaning steps, from 1,847 rows to 851"><img src="shot-rdf2.webp" width="986" height="714" loading="lazy" alt="Funnel chart of nine cleaning steps, from 1,847 rows to 851"><span class="z" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 2H2v5M11 16h5v-5M2 2l5.5 5.5M16 16l-5.5-5.5"/></svg></span></button><figcaption>Every cleaning step, and how many rows it cost.</figcaption></figure><figure class=""><button type="button" class="shot" aria-label="Enlarge: Scatter plot of moisture against heating value for 232 regions"><img src="shot-rdf.webp" width="645" height="487" loading="lazy" alt="Scatter plot of moisture against heating value for 232 regions"><span class="z" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 2H2v5M11 16h5v-5M2 2l5.5 5.5M16 16l-5.5-5.5"/></svg></span></button><figcaption>One dot per region. Top left is good fuel, and green means reliable data.</figcaption></figure></div>
+<p class="note"><b>32.6%</b> of the rows held only rounded figures, and <b>31.5%</b> repeated the year before. That is why the data check came first.</p>
+</div></div>
+<div class="fly"></div></section>
+
+<style>
+#o4 .top4{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end}
+@media (max-width:760px){.out{padding-top:92px}#me h1{font-size:16.5vw}.tag{font-size:13px;padding:3px 7px}}
+.dial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px clamp(20px,3vw,48px);align-items:end;padding-top:28px;border-top:1px solid #17212455}
+.dial label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.dial input{width:100%;height:44px;margin:0;accent-color:#12343b;cursor:pointer}
+.dial output{display:grid;min-width:210px}.dial output b{font-size:clamp(26px,2.6vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+@media (max-width:900px){#o4 .top4{grid-template-columns:minmax(0,1fr)}.dial{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="out" id="ecowatt"><div class="wide" id="o4">
+<div class="top4"><h3>EcoWatt AI tells a home whether its electricity use is high, and where to cut it.</h3><p>A web app I built with a team, as data lead. Below is what it shows three people using 250 kWh a month.</p></div>
+<div class="o4a"><figure class="main"><button type="button" class="shot win" aria-label="Enlarge: EcoWatt AI results page: high consumption, 250 kWh, 83.3 per person, estimated bill Rp 361,175 and a chart by appliance"><span class="bar">ecowatt-ai-finalproject.streamlit.app</span><img src="shot-ecowatt.webp" width="1280" height="1173" loading="lazy" alt="EcoWatt AI results page: high consumption, 250 kWh, 83.3 per person, estimated bill Rp 361,175 and a chart by appliance"><span class="z" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 2H2v5M11 16h5v-5M2 2l5.5 5.5M16 16l-5.5-5.5"/></svg></span></button></figure><figure class="side2"><button type="button" class="shot win" aria-label="Enlarge: EcoWatt AI usage patterns, saving tips and carbon estimate"><span class="bar">ecowatt-ai-finalproject.streamlit.app</span><img src="shot-ecowatt2.webp" width="900" height="1021" loading="lazy" alt="EcoWatt AI usage patterns, saving tips and carbon estimate"><span class="z" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 2H2v5M11 16h5v-5M2 2l5.5 5.5M16 16l-5.5-5.5"/></svg></span></button></figure></div>
+<div class="four"><p class="n"><b>83.3</b><span>kWh per person, rated “high”</span></p><p class="n"><b>Rp361,175</b><span>estimated monthly bill</span></p><p class="n"><b>42%</b><span>of the use comes from the AC, and as much from the fridge</span></p><p class="n"><b>500</b><span>simulated homes in the data behind it</span></p></div>
+<div class="dial"><div><label for="kwh"><span>Electricity a month</span><span id="kv">250 kWh</span></label><input id="kwh" type="range" min="50" max="600" step="10" value="250"></div><div><label for="ppl"><span>People at home</span><span id="pv">3</span></label><input id="ppl" type="range" min="1" max="8" step="1" value="3"></div><output for="kwh ppl" aria-live="polite"><b id="verdict">High use</b><span id="each">83 kWh per person</span></output></div>
+<p class="note">Try a home of your own above, or <a href="https://ecowatt-ai-finalproject.streamlit.app/">open the live app</a>. If it’s asleep, press the wake-up button and give it a minute.</p>
+</div></section>
+
+<style>
+#more{position:relative;pointer-events:auto;background:#fff;color:#172124;padding:clamp(56px,9vw,120px) clamp(16px,5vw,72px)}
+.wide{max-width:1240px;margin:auto}
+.cols{display:grid;gap:clamp(56px,8vw,110px)}
+#more h2{font-size:clamp(32px,4vw,58px);font-weight:500;letter-spacing:-.035em;font-stretch:88%;margin-bottom:20px}
+.side{pointer-events:auto;color:#172124;padding:clamp(48px,7vw,96px) clamp(16px,5vw,72px)}
+.side h2{font-weight:500;letter-spacing:-.035em;font-size:clamp(30px,4vw,54px);font-stretch:88%}
+.list{position:relative}
+.item{border-top:1px solid #172124}.item:last-child{border-bottom:1px solid #172124}
+.item>button{position:relative;display:grid;gap:2px;width:100%;padding:16px 0;border:0;background:none;text-align:left;transition:padding .35s cubic-bezier(.2,.9,.3,1),background .2s,color .2s}
+.item h3{font-size:clamp(21px,1.9vw,28px);font-weight:600;font-stretch:88%;transition:font-stretch .45s cubic-bezier(.2,.9,.3,1)}
+.item.on>button{background:var(--c);color:var(--t);padding-inline:20px}.item.on h3{font-stretch:100%}
+.more p{font-size:21px;line-height:1.5}
+.more .got{font:600 clamp(28px,3vw,44px)/1.1 "Instrument Sans",sans-serif;font-stretch:88%;color:var(--c)}
+.more .got.d{color:#172124}
+.more .shot img{max-height:min(56vh,440px);object-fit:cover;object-position:top}
+.more .shot img[src*=color]{object-position:bottom}
+.more a{font-weight:600;padding:10px 0;display:inline-block}
+@media (min-width:901px){
+.list{min-height:var(--h)}.item{width:47%}
+.more{position:absolute;left:53%;top:var(--y,0px);width:47%;display:grid;gap:18px;opacity:0;visibility:hidden;translate:0 18px;transition:opacity .25s,translate .4s cubic-bezier(.2,.9,.3,1),visibility .25s}
+.on .more{opacity:1;visibility:visible;translate:0 0}
+}
+@media (max-width:900px){.more{display:none;gap:16px;padding:18px 0 26px}.on .more{display:grid;animation:drip .4s cubic-bezier(.2,.9,.3,1)}.more p{font-size:17px}}
+</style>
+<section id="more"><div class="wide cols">
+<div><h2>Also built</h2><div class="list" id="built"></div></div>
+<div><h2>Competitions</h2><div class="list" id="comps"></div></div>
+</div></section>
+
+<style>
+#teams{background:#e6e8e3;color:#172124}
+#teams .wide{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:36px clamp(28px,5vw,80px);align-items:center}
+#photo{position:relative;margin:0;border-radius:4px;overflow:hidden;background:#172124}
+#photo img{display:block;width:100%;height:auto}
+#photo img:first-child{filter:grayscale(1) brightness(.62);transition:filter .6s}
+#photo img+img{position:absolute;inset:0}
+#photo:hover img:first-child{filter:grayscale(.35) brightness(.85)}
+#teams h2{margin-bottom:18px}
+.role{border-top:1px solid #17212466}.role:last-child{border-bottom:1px solid #17212466}
+.role summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 0;cursor:pointer;list-style:none;transition:padding .35s cubic-bezier(.2,.9,.3,1)}
+.role summary::-webkit-details-marker{display:none}
+.role summary:hover{padding-left:12px}
+.role h3{font-size:clamp(18px,1.6vw,22px);font-stretch:88%;font-weight:600;line-height:1.12}
+.role small{font-size:15px}
+.role b{font:600 clamp(21px,2vw,29px)/1 "Instrument Sans",sans-serif;font-stretch:88%;text-align:right;transition:font-stretch .4s,color .3s}
+.role b i{font:600 .95em/1 "Instrument Sans",sans-serif}
+.role b small{display:block;font:500 14px/1.3 "Instrument Sans",sans-serif}
+.role[open] b,.role summary:hover b{font-stretch:100%;color:#12343b}
+.role p{padding:0 0 18px;max-width:56ch}
+.role[open] p{animation:drip .4s cubic-bezier(.2,.9,.3,1)}
+@keyframes drip{from{opacity:.2;transform:translateY(-10px)}}
+@media (max-width:900px){#teams .wide{grid-template-columns:minmax(0,1fr)}.side{padding-top:88px}header.quiet~#rail{display:none}}
+</style>
+<section id="teams" class="side"><div class="wide">
+<figure id="photo"><img src="team.webp" width="1398" height="778" loading="lazy" alt="Vivian with six other HIMATIF Unpad members in yellow jackets. Vivian is shown in color, in a black hijab and round glasses, making a peace sign."><img src="team-me.webp" width="1398" height="778" loading="lazy" alt=""></figure>
+<div><h2>Teams I’ve worked in</h2><div id="roles"></div></div>
+</div></section>
+
+<style>
+#certs{background:#12343b;color:#fff;overflow:hidden}
+#certs .pill{background:#fff;color:#12343b}#certs .pill:hover{background:#cfdad6}
+#certs .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px}
+#ring{position:relative;height:clamp(290px,31vw,440px);margin-top:6px;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#ring.hold{cursor:grabbing}
+#spin{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.cert{position:absolute;width:clamp(220px,28vw,400px);aspect-ratio:1.4;left:calc(clamp(220px,28vw,400px)/-2);top:calc(clamp(220px,28vw,400px)/-2.8);padding:0;border:0;background:none;transform-style:preserve-3d;cursor:inherit}
+.cert span{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff}
+.cert .back{background:var(--c);transform:rotateY(180deg)}
+.cert img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+#now{display:grid;justify-items:center;gap:6px;text-align:center;margin-top:18px}
+#now h3{font-size:clamp(22px,2.4vw,32px);font-stretch:90%}
+#now .row{margin-top:10px;justify-content:center}
+.round{width:48px;height:48px;border:0;border-radius:24px;background:#fff;color:#12343b;display:grid;place-items:center;transition:background .2s,scale .2s cubic-bezier(.2,.8,.2,1)}
+.round:hover{background:#cfdad6}
+#look .round{background:#12343b;color:#fff}#look .round:hover{background:#172124}
+#look{width:min(1060px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:8px;background:#fff;color:#172124;overflow:auto}
+#look::backdrop{background:#172124e0}
+#look[open]{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.92) rotateX(12deg)}}
+#look .in{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+#look figure{margin:0;background:#e6e8e3;display:grid;place-items:center;padding:20px}
+#look img{max-width:100%;max-height:calc(100dvh - 90px);height:auto;border-radius:8px;display:block}
+#look .info{padding:28px 26px;display:grid;align-content:start;gap:14px}
+#look h3{font-size:29px;font-stretch:90%}
+#look .x{justify-self:end}
+@media (max-width:760px){#look .in{grid-template-columns:minmax(0,1fr)}#look figure{padding:12px}#look .info{padding:16px 20px 22px}#look img{max-height:46dvh}#look .x{position:absolute;right:10px;top:10px}}
+</style>
+<section id="certs" class="side"><div class="wide">
+<div class="top"><h2>Certificates</h2><p>Spin the ring, then click one to read it.</p></div>
+</div>
+<div id="ring"><div id="spin"></div></div>
+<div id="now"><h3 id="nt">Foundations: Data, Data, Everywhere</h3><span id="nw">Google on Coursera, 17 July 2026</span>
+<div class="row"><button type="button" class="round" id="cprev" aria-label="Previous certificate"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="pill" id="copen" data-pull>View certificate</button><button type="button" class="round" id="cnext" aria-label="Next certificate"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
+</section>
+<dialog id="zoom" aria-label="Enlarged screenshot"><button type="button" class="round x" id="zx" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button><img id="zi" alt=""></dialog>
+<dialog id="look" aria-labelledby="lt"><div class="in"><figure><img id="li" alt=""></figure><div class="info">
+<button type="button" class="round x" id="lx" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+<h3 id="lt"></h3><strong id="lw"></strong><p id="ld"></p><p id="lv"></p>
+<div class="row"><button type="button" class="round" id="lprev" aria-label="Previous certificate"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" class="round" id="lnext" aria-label="Next certificate"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+</div></div></dialog>
+
+<style>
+#skills{background:#fff}
+#skills .wide{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px clamp(28px,4vw,64px);align-items:start}
+#skills h2{grid-column:1/-1}
+#skills h3{font:600 17px/1.4 "Instrument Sans",sans-serif;margin:0 0 10px}
+.bag{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.bag button{min-height:48px;padding:4px 18px;border:2px solid #172124;border-radius:26px;background:none;color:#172124;font:600 clamp(18px,1.75vw,25px)/1.1 "Instrument Sans",sans-serif;font-stretch:88%;transition:font-stretch .35s cubic-bezier(.2,.9,.3,1),background .2s,color .2s}
+.bag button:hover{font-stretch:100%}
+.bag [aria-pressed=true]{background:#172124;color:#fff;font-stretch:100%}
+#proof{position:sticky;top:104px;background:#12343b;color:#fff;border-radius:8px;padding:26px;display:grid;gap:12px}
+#proof strong{font:600 clamp(28px,2.8vw,40px)/1 "Instrument Sans",sans-serif;font-stretch:90%}
+#proof ul{list-style:none;margin:0;padding:0;display:grid}
+#proof li{border-top:1px solid #ffffff73;animation:drip .4s cubic-bezier(.2,.9,.3,1)}
+#proof li>*{display:grid;gap:1px;padding:11px 0;text-decoration:none;transition:padding .3s}
+#proof a:hover{padding-left:10px}
+#proof b{font-size:18px}
+#proof a b{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:900px){#skills .wide{grid-template-columns:minmax(0,1fr)}#skills h2{grid-column:auto}#proof{position:static}.bag{margin-bottom:22px}}
+</style>
+<section id="skills" class="side"><div class="wide">
+<h2>What I work with</h2>
+<div><h3>Technical, pick one to see where I used it</h3><div class="bag" id="tech"></div><h3>With people and business</h3><div class="bag" id="soft" style="margin-bottom:0"></div></div>
+<div id="proof" aria-live="polite"><strong id="pt"></strong><ul id="pl"></ul></div>
+</div></section>
+
+<style>
+#contact{position:relative;pointer-events:auto;background:#12343b;color:#fff;padding:clamp(72px,11vw,150px) clamp(20px,5vw,72px) 48px}
+#contact h2{font-size:clamp(42px,7.4vw,116px);font-weight:500;letter-spacing:-.05em;line-height:1}
+#contact .end{margin-top:clamp(32px,5vw,64px);padding-top:28px;border-top:1px solid #ffffff4d;display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+#contact .txt{font-size:21px;line-height:1.45}
+#contact .pill{background:#fff;color:#12343b}#contact .pill:hover{background:#cfdad6;color:#12343b}
+</style>
+<section id="contact"><div class="wide">
+<h2 id="hi" aria-label="Let’s talk">Let’s talk</h2>
+<div class="end"><p class="txt">I’m looking for a data internship. Write to <a href="mailto:vivian090706@gmail.com">vivian090706@gmail.com</a>.</p>
+<div class="row"><button type="button" class="pill" id="copy" data-pull>Copy email</button><a class="pill" href="https://www.linkedin.com/in/vivian-azarine-widyatna" data-pull>LinkedIn</a><a class="pill" href="https://github.com/VivianAzarine" data-pull>GitHub</a></div></div>
+</div></section>
+</main>
+<div class="tag" id="t0">Belitung</div><div class="tag" id="t1">Simeulue</div><div class="tag" id="t2">Kota Pasuruan</div>
+
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script src="profile.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="world.js"></script>
+</body>
+</html>
